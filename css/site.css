@@ -119,17 +119,17 @@ footer { padding-bottom: calc(8 * var(--vh)); }
 .foot .small { grid-column: 1 / -1; margin: 0 -40px; padding: 16px 40px; border-top: var(--line); background: var(--grey); font-size: .9rem; }
 
 @media (max-width: 860px) {
+  /* phone and tablet: card first, its words right below, then a clear gap to the next group */
+  .range { gap: 88px; }
+  .row { grid-template-columns: 1fr; gap: 16px; }
+  .row .card, .row:nth-child(even) .card { order: 0; }
+  .row .about { order: 1; padding: 0 calc(var(--r) + 8px); /* inset past the card's rounded corners */ }
   .steps { grid-template-columns: 1fr; }
   .foot { grid-template-columns: 1fr 1fr; }
   .foot .lockup-h { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .line { width: 70%; margin: calc(9 * var(--vh)) auto; }
-  /* phone: card first, its words right below, then a clear gap to the next group */
-  .range { gap: 88px; }
-  .row { grid-template-columns: 1fr; gap: 16px; }
-  .row .card, .row:nth-child(even) .card { order: 0; }
-  .row .about { order: 1; padding: 0 4px; }
   .foot { grid-template-columns: 1fr; padding: 28px 24px 0; }
   .foot .small { margin: 0 -24px; padding: 14px 24px; }
   .hero { padding-top: calc(9 * var(--vh)); }
